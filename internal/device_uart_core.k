@@ -1,4 +1,4 @@
-namespace core;
+namespace device_uart_core;
 
 import std;
 

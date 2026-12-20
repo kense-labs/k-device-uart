@@ -1,7 +1,7 @@
 namespace device_uart;
 
 import std;
-import .internal.core;
+import .internal.device_uart_core;
 
 struct UartPort {
     open:        bool = true,
@@ -34,7 +34,7 @@ fn read_frame(u: UartPort&, want: i64) -> UartFrame {
     if u.rx_avail <= 0 {
         return UartFrame { ok: false, rc: 3, .. };
     }
-    let got = core::min_i64(want, u.rx_avail);
+    let got = device_uart_core::min_i64(want, u.rx_avail);
     u.rx_avail -= got;
     return UartFrame { ok: true, rc: 0, bytes: got, short_read: got < want };
 }
