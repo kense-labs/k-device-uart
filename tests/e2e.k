@@ -11,5 +11,12 @@ fn main() {
     let err = device_uart::read_frame(u, 4);
     assert(!err.ok && err.rc == 2);
     assert(device_uart::uart_diagnostic(err.rc) == "UART parity or framing error detected");
+    assert(device_uart::uart_diagnostic(99) == "UART RX FIFO empty");
+    let e1 = device_uart::read_frame(u, 0);
+    assert(!e1.ok && e1.rc == 1);
+    u.parity_err = false;
+    u.rx_avail = 0;
+    let e3 = device_uart::read_frame(u, 4);
+    assert(!e3.ok && e3.rc == 3);
     print("E2E OK");
 }
