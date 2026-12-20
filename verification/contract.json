@@ -1,0 +1,8 @@
+{
+  "scope": "异步串行控制器（UART）帧读取器，校验端口在线、无帧/奇偶校验错误并区分短读与满帧读取。",
+  "domain": "端口打开态、奇偶/帧错误位与缓冲可用字节数共 36 组串口帧读取。",
+  "mutant": [
+    "    if u.parity_err || u.framing_err {",
+    "    if u.framing_err {"
+  ]
+}
