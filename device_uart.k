@@ -17,14 +17,14 @@ struct UartFrame {
     short_read: bool = false,
 }
 
-fn uart_diagnostic(rc: i64) -> const u8[:] {
+inline fn uart_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "UART port closed or invalid request length"; }
     if rc == 2 { return "UART parity or framing error detected"; }
     return "UART RX FIFO empty";
 }
 
-fn read_frame(u: UartPort&, want: i64) -> UartFrame {
+inline fn read_frame(u: UartPort&, want: i64) -> UartFrame {
     if !u.open || want <= 0 {
         return UartFrame { ok: false, rc: 1, .. };
     }
